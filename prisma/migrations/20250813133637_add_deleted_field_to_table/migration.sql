@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "public"."Table" ADD COLUMN     "deleted" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "deletedAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP;

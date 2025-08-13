@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: restaurant_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: restaurant_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  restaurant-tms:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: restaurant_tms
+    restart: always
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/restaurant_db
+      NEXT_PUBLIC_API_URL: http://localhost:3000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:
